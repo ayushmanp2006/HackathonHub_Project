@@ -1,0 +1,1061 @@
+/* Unit 3 CSS syllabus only: selectors, colors/backgrounds, units, typography,
+   box model, positioning, Flexbox/Grid, responsive media queries,
+   transitions, transforms and animations. */
+/* Main page settings */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: black;
+  color: white;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: white;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+}
+
+/* Top status bar and navigation */
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 5%;
+  background-color: seagreen;
+  color: black;
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+}
+
+.status-bar span:first-child::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background-color: black;
+  animation: blink 1.5s infinite;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  padding: 20px 5%;
+  border-bottom: 1px solid dimgray;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.logo span,
+em {
+  color: seagreen;
+  font-style: normal;
+}
+
+.logo small {
+  display: block;
+  margin-top: 5px;
+  color: lightgray;
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  color: lightgray;
+  font-family: "Courier New", monospace;
+  font-size: 15px;
+  transition: color 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+  color: seagreen;
+}
+
+nav a::after {
+  content: "";
+  display: block;
+  width: 0;
+  height: 5px;
+  background-color: seagreen;
+  transition: width 0.3s;
+}
+
+nav a:hover::after,
+nav a.active::after {
+  width: 100%;
+}
+
+/* Home page */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 50px;
+  padding: 70px 7%;
+}
+
+.hero-copy {
+  animation: fade-in 1s ease;
+}
+
+.eyebrow {
+  margin-bottom: 20px;
+  color: seagreen;
+  font-family: "Courier New", monospace;
+  font-size: 15px;
+}
+
+h1,
+h2 {
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: 65px;
+}
+
+h2 {
+  font-size: 40px;
+}
+
+.lead {
+  margin: 25px 0;
+  color: lightgray;
+  font-size: 20px;
+}
+
+.buttons {
+  display: flex;
+  gap: 15px;
+  margin: 30px 0;
+}
+
+.btn {
+  display: inline-block;
+  padding: 15px 20px;
+  border: 2px solid seagreen;
+  background-color: seagreen;
+  color: black;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  transform: translateY(-5px);
+  background-color: white;
+  box-shadow: 5px 5px orange;
+}
+
+.btn.outline {
+  background-color: black;
+  color: seagreen;
+}
+
+.facts {
+  display: flex;
+  gap: 25px;
+}
+
+.facts div {
+  padding-left: 15px;
+  border-left: 5px solid orange;
+}
+
+.facts small,
+.facts b {
+  display: block;
+}
+
+.facts small {
+  color: lightgray;
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+}
+
+.facts b {
+  font-size: 15px;
+}
+
+/* Animated graphic on the home page */
+.arena {
+  position: relative;
+  height: 390px;
+  border: 2px solid seagreen;
+  background-color: darkslategray;
+  animation: fade-in 1.5s ease;
+  overflow: hidden;
+}
+
+.arena-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 2px solid seagreen;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.ring-one {
+  width: 120px;
+  height: 120px;
+  animation: turn 14s linear infinite;
+}
+
+.ring-two {
+  width: 220px;
+  height: 220px;
+  border: 1px solid orange;
+  animation: turn-back 18s linear infinite;
+}
+
+.ring-three {
+  width: 340px;
+  height: 340px;
+  border: 2px solid white;
+  animation: turn 24s linear infinite;
+}
+
+.arena-core {
+  position: absolute;
+  top: 47%;
+  left: 47%;
+  width: 30px;
+  height: 30px;
+  background-color: white;
+  box-shadow: 0 0 20px seagreen;
+  animation: blink 2s infinite;
+}
+
+.arena-scan {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background-color: seagreen;
+  box-shadow: 0 0 15px seagreen;
+  animation: scan 4s ease-in-out infinite alternate;
+}
+
+.arena-label {
+  position: absolute;
+  z-index: 2;
+  color: seagreen;
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.top-left {
+  top: 20px;
+  left: 20px;
+}
+
+.top-right {
+  top: 20px;
+  right: 20px;
+  color: orange;
+}
+
+.bottom-left {
+  bottom: 20px;
+  left: 20px;
+}
+
+.bottom-right {
+  right: 20px;
+  bottom: 20px;
+  color: white;
+}
+
+/* Sections on the home page */
+.section {
+  padding: 65px 7%;
+  border-top: 1px solid dimgray;
+  animation: fade-in 1s ease;
+}
+
+.about {
+  margin: 25px 0 0 auto;
+  color: lightgray;
+}
+
+.about p {
+  margin-bottom: 15px;
+}
+
+.photo-section h2 {
+  margin-bottom: 25px;
+}
+
+.photo-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+}
+
+.photo-row figure {
+  position: relative;
+  border: 1px solid dimgray;
+}
+
+.photo-row img {
+  width: 100%;
+  height: 250px;
+  animation: fade-in 1.5s ease;
+  transition: transform 0.5s;
+}
+
+.photo-row figure:hover img {
+  transform: scale(1.05);
+}
+
+.photo-row figcaption {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  color: seagreen;
+  font-family: "Courier New", monospace;
+  font-size: 15px;
+}
+
+.photo-credit {
+  margin-top: 15px;
+  color: lightgray;
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+}
+
+.simple-list {
+  margin: 25px 0;
+  border-top: 1px solid dimgray;
+}
+
+.simple-list a,
+.simple-list p {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 20px 5px;
+  border-bottom: 1px solid dimgray;
+  transition: 0.3s;
+}
+
+.simple-list a:hover {
+  padding-left: 15px;
+  color: seagreen;
+}
+
+.simple-list span {
+  color: orange;
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+}
+
+.text-link {
+  color: seagreen;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+}
+
+.step-list p {
+  padding: 15px 0;
+  border-bottom: 1px solid dimgray;
+}
+
+.step-list b {
+  margin-right: 15px;
+  color: seagreen;
+  font-family: "Courier New", monospace;
+}
+
+.last-call {
+  padding: 70px 20px;
+  background-color: darkslategray;
+  text-align: center;
+}
+
+.last-call p {
+  margin: 15px 0;
+  color: lightgray;
+}
+
+.last-call .btn {
+  margin-top: 20px;
+}
+
+/* Other page headings */
+.page-head {
+  padding: 65px 7% 45px;
+  border-bottom: 1px solid dimgray;
+  animation: fade-in 1s ease;
+}
+
+.page-head h1 {
+  margin-bottom: 20px;
+}
+
+.page-head .page-description {
+  color: lightgray;
+}
+
+.register-head {
+  background-image: url("images/arena.webp");
+}
+
+
+
+.register-head em {
+  display: inline-block;
+  padding: 0 15px 5px;
+  background-color: seagreen;
+  color: black;
+  transform: rotate(-1deg);
+}
+
+/* Registration and submission forms */
+.form-layout {
+  display: grid;
+  grid-template-columns: 1.5fr 0.8fr;
+  align-items: start;
+  gap: 25px;
+  padding: 45px 7%;
+}
+
+.form-box,
+.pass {
+  padding: 30px;
+  border: 1px solid dimgray;
+  background-color: darkslategray;
+}
+
+.form-box h2 {
+  margin-bottom: 25px;
+  font-size: 25px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+label {
+  color: lightgray;
+  font-size: 15px;
+}
+
+input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 15px;
+  border: 1px solid dimgray;
+  background-color: black;
+  color: white;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+}
+
+input[type="submit"] {
+  background-color: seagreen;
+  color: black;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.note {
+  margin-top: 15px;
+  color: lightgray;
+  font-size: 10px;
+}
+
+
+.pass-mark {
+  margin: 20px 0;
+  color: seagreen;
+  font-size: 65px;
+  font-weight: bold;
+}
+
+.pass-mark span {
+  color: orange;
+}
+
+.pass h2 {
+  margin-bottom: 25px;
+}
+
+.pass p {
+  margin: 15px 0;
+  color: lightgray;
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+}
+
+.pass p b {
+  color: seagreen;
+}
+
+.qr {
+  display: inline-block;
+  margin: 25px 0;
+  padding: 15px;
+  background-color: seagreen;
+  color: black;
+  font-size: 25px;
+}
+
+.pass small {
+  color: lightgray;
+  font-size: 10px;
+}
+
+.check-list {
+  margin: 20px 0;
+  color: lightgray;
+}
+
+.check-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid dimgray;
+}
+
+.check-list li::before {
+  content: "✓ ";
+  color: seagreen;
+}
+
+.deploy {
+  margin-top: 30px;
+  padding: 15px;
+  border: 2px solid seagreen;
+  color: seagreen;
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+}
+
+.deploy small {
+  display: block;
+  margin-top: 10px;
+}
+
+/* Teams and challenges */
+#m-01 {
+  border-left: 5px solid orange;
+}
+
+.team-list,
+.challenge-list,
+.timeline {
+  padding: 35px 7% 65px;
+}
+
+.team {
+  display: grid;
+  grid-template-columns: 0.5fr 1.3fr 1fr;
+  gap: 20px;
+  padding: 25px 0;
+  border-bottom: 1px solid dimgray;
+  transition: 0.3s;
+}
+
+.team:hover {
+  padding-left: 15px;
+  background-color: darkslategray;
+}
+
+.number,
+.team small {
+  color: seagreen;
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+}
+
+.team h2 {
+  margin-bottom: 10px;
+  font-size: 25px;
+}
+
+.team p {
+  color: lightgray;
+  font-size: 15px;
+}
+
+.team small,
+.team b {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.challenge-list article {
+  margin-bottom: 15px;
+  padding: 25px;
+  border-left: 5px solid seagreen;
+  background-color: darkslategray;
+  transition: 0.3s;
+}
+
+.challenge-list article:hover {
+  transform: translateX(10px);
+  border: 1px solid orange;
+}
+
+.challenge-list article span,
+.challenge-list article small {
+  color: seagreen;
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+}
+
+.challenge-list h2 {
+  margin: 15px 0;
+  font-size: 30px;
+}
+
+.challenge-list article p {
+  margin-bottom: 15px;
+  color: lightgray;
+}
+
+.challenge-list article small {
+  color: lightgray;
+}
+
+/* Leaderboard */
+.podium {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr 1fr;
+  align-items: end;
+  gap: 15px;
+  padding: 45px 7%;
+}
+
+.podium article {
+  padding: 25px;
+  border-top: 5px solid orange;
+  background-color: darkslategray;
+  transition: 0.3s;
+}
+
+.podium article:hover {
+  transform: translateY(-5px);
+}
+
+.podium .winner {
+  padding-top: 45px;
+  border-top: 5px solid seagreen;
+}
+
+.podium span,
+.podium small {
+  color: lightgray;
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+}
+
+.podium h2 {
+  margin: 20px 0;
+  font-size: 25px;
+}
+
+.podium b {
+  display: block;
+  color: seagreen;
+  font-size: 50px;
+}
+
+.podium small {
+  display: block;
+  margin-top: 10px;
+}
+
+/* Event timeline */
+.timeline article {
+  display: grid;
+  grid-template-columns: 100px 45px 1fr;
+  align-items: start;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid dimgray;
+  transition: 0.3s;
+}
+
+.timeline article:hover {
+  padding-left: 10px;
+}
+
+.timeline time {
+  padding-top: 5px;
+  color: orange;
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+}
+
+.timeline .timeline-number {
+  color: seagreen;
+  font-family: "Courier New", monospace;
+  font-size: 20px;
+}
+
+.timeline h2 {
+  margin-bottom: 10px;
+  font-size: 25px;
+}
+
+.timeline p {
+  color: lightgray;
+}
+
+/* Moving orange message strip */
+.ticker {
+  padding: 15px 0;
+  background-color: orange;
+  color: black;
+  font-family: "Courier New", monospace;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.ticker-track {
+  display: inline-block;
+  animation: move-text 25s linear infinite;
+}
+
+/* Footer */
+footer {
+  padding: 30px 7%;
+  border-top: 1px solid dimgray;
+  color: lightgray;
+  font-size: 10px;
+}
+
+footer p {
+  margin-top: 10px;
+}
+
+/* Animations */
+@keyframes fade-in {
+  from {
+    transform: translateY(15px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes turn {
+  from {
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(405deg);
+  }
+}
+
+@keyframes turn-back {
+  from {
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(-315deg);
+  }
+}
+
+@keyframes blink {
+  50% {
+  }
+}
+
+@keyframes scan {
+  from {
+    transform: translateY(-100px);
+  }
+  to {
+    transform: translateY(100px);
+  }
+}
+
+@keyframes move-text {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-35%);
+  }
+}
+
+/* Tablet layout */
+@media (max-width: 800px) {
+  header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .hero,
+  .form-layout,
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding-top: 50px;
+  }
+
+  .arena {
+    height: 300px;
+  }
+
+  .ring-three {
+    width: 270px;
+    height: 270px;
+  }
+
+  .ring-two {
+    width: 190px;
+    height: 190px;
+  }
+
+  .photo-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .team {
+    grid-template-columns: 1fr 2fr;
+  }
+
+  .team .team-details {
+    grid-column: 2;
+  }
+
+  .status-bar {
+    gap: 10px;
+  }
+}
+
+/* Mobile layout */
+@media (max-width: 520px) {
+  .status-bar .status-extra {
+    display: none;
+  }
+
+  header,
+  .hero,
+  .section,
+  .page-head,
+  .form-layout,
+  .team-list,
+  .challenge-list,
+  .timeline {
+    padding-right: 5%;
+    padding-left: 5%;
+  }
+
+  nav {
+    gap: 10px 15px;
+  }
+
+  nav a {
+    font-size: 10px;
+  }
+
+  h1 {
+    font-size: 45px;
+  }
+
+  h2 {
+    font-size: 30px;
+  }
+
+  .hero {
+    gap: 30px;
+  }
+
+  .arena {
+    height: 260px;
+  }
+
+  .ring-three {
+    width: 220px;
+    height: 220px;
+  }
+
+  .ring-two {
+    width: 150px;
+    height: 150px;
+  }
+
+  .ring-one {
+    width: 90px;
+    height: 90px;
+  }
+
+  .arena-label {
+    font-size: 10px;
+  }
+
+  .facts {
+    gap: 15px;
+  }
+
+  .photo-row,
+  .form-grid,
+  .podium {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-row img {
+    height: 200px;
+  }
+
+  .team {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .team .team-details {
+    grid-column: auto;
+  }
+
+  .timeline article {
+    grid-template-columns: 75px 30px 1fr;
+    gap: 10px;
+  }
+
+  .timeline h2 {
+    font-size: 20px;
+  }
+
+  .form-box,
+  .pass {
+    padding: 20px;
+  }
+
+  .wide {
+    grid-column: auto;
+  }
+}
+
+
+/* Judging criteria */
+.criteria-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  padding: 35px 7% 25px;
+}
+.criteria-card {
+  padding: 25px;
+  border-left: 5px solid seagreen;
+  background-color: darkslategray;
+  transition: 0.3s;
+}
+.criteria-card:hover {
+  transform: translateX(8px);
+  border-left-color: orange;
+}
+.criteria-card span,
+.announcement-list article span {
+  color: seagreen;
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+  font-weight: bold;
+}
+.criteria-card h2 {
+  margin: 14px 0 10px;
+  font-size: 24px;
+}
+.criteria-card p,
+.announcement-list article p {
+  color: lightgray;
+  line-height: 1.7;
+}
+.score-total {
+  margin: 0 7% 55px;
+  padding: 25px;
+  border: 1px solid seagreen;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px 20px;
+  align-items: center;
+}
+.score-total span {
+  color: orange;
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+}
+.score-total strong {
+  color: seagreen;
+  font-size: 42px;
+}
+.score-total p {
+  grid-column: 1 / -1;
+  color: lightgray;
+  margin-top: 5px;
+}
+
+/* Announcements */
+.announcement-list {
+  padding: 35px 7% 65px;
+}
+.announcement-list article {
+  padding: 25px;
+  margin-bottom: 15px;
+  border-left: 5px solid orange;
+  background-color: darkslategray;
+  transition: 0.3s;
+}
+.announcement-list article:hover {
+  transform: translateX(8px);
+  border-left-color: seagreen;
+}
+.announcement-list article h2 {
+  margin: 12px 0;
+  font-size: 25px;
+}
+.notice-details {
+  margin-top: 15px;
+  padding: 15px;
+  border: 1px dashed seagreen;
+}
+.notice-details p {
+  margin: 5px 0;
+}
+.notice-details b {
+  color: white;
+}
+
+@media (max-width: 800px) {
+  .criteria-grid { grid-template-columns: 1fr; }
+  .score-total { grid-template-columns: 1fr; }
+  .score-total strong { font-size: 34px; }
+}
